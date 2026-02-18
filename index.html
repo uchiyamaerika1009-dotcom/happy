@@ -1,0 +1,1008 @@
+のGoogleドライブフォルダIDに変更 「デプロイ」→「新しいデプロイ」→「ウェブアプリ」を選択 アクセスできる<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unity Reunion 2026 - ミッションアップロード</title>
+    
+    <!-- LIFF SDK -->
+    <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    
+    <!-- 現在のスライドと同じフォント・スタイル -->
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f3f4f6;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+        }
+        
+        /* スライドと同じデザイン */
+        .slide-container {
+            width: 100%;
+            max-width: 1280px;
+            min-height: 720px;
+            background-color: #fffaf0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 50px;
+            box-sizing: border-box;
+            margin: 0 auto;
+        }
+
+        /* モバイル対応 */
+        @media (max-width: 768px) {
+            .slide-container {
+                padding: 20px 15px;
+                min-height: 100vh;
+            }
+            .mission-grid {
+                grid-template-columns: 1fr !important;
+                gap: 15px !important;
+            }
+            .audio-row {
+                grid-template-columns: 1fr !important;
+            }
+            .main-title {
+                font-size: 1.8rem !important;
+            }
+        }
+
+        /* Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.7;
+        }
+        
+        .blob-peach {
+            width: 600px;
+            height: 600px;
+            background-color: #ffd1dc;
+            top: -200px;
+            right: -150px;
+        }
+        
+        .blob-mint {
+            width: 500px;
+            height: 500px;
+            background-color: #d1f2eb;
+            bottom: -150px;
+            left: -150px;
+        }
+        
+        .blob-lavender {
+            width: 400px;
+            height: 400px;
+            background-color: #e8daef;
+            top: 40%;
+            left: 40%;
+            transform: translate(-50%, -50%);
+            opacity: 0.4;
+        }
+
+        .decorative-circle {
+            width: 180px;
+            height: 180px;
+            border: 2px dashed #9ca3af;
+            border-radius: 50%;
+            position: absolute;
+            opacity: 0.3;
+            z-index: 0;
+            bottom: 50px;
+            right: 50px;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header-section {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .title-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .step-badge {
+            background-color: #fee2e2;
+            color: #f472b6;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 6px rgba(244, 114, 182, 0.1);
+        }
+
+        .step-badge i {
+            margin-right: 8px;
+        }
+
+        .main-title {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-weight: 900;
+            font-size: 2.8rem;
+            color: #4a4a4a;
+            line-height: 1.1;
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+        }
+        
+        .location-info {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            font-weight: 700;
+            color: #6b7280;
+            font-size: 1rem;
+            margin-top: 5px;
+            background-color: rgba(255,255,255,0.5);
+            padding: 4px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .ai-nav-box {
+            background-color: rgba(199, 210, 254, 0.3);
+            border-left: 4px solid #818cf8;
+            border-radius: 12px;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+        }
+
+        .ai-icon {
+            color: #818cf8;
+            font-size: 1.8rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-text {
+            color: #4b5563;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.6;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            margin: 0;
+        }
+        
+        .ai-sub-text {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 25px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .col-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .audio-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .card-base {
+            background-color: rgba(255, 255, 255, 0.75);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 20px -5px rgba(0, 0, 0, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .upload-area {
+            flex: 1;
+            width: 100%;
+            border: 2px dashed #f472b6;
+            border-radius: 12px;
+            background-color: rgba(255, 250, 240, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 15px;
+            min-height: 120px;
+            position: relative;
+        }
+
+        .upload-area:hover {
+            background-color: rgba(254, 226, 226, 0.3);
+            border-color: #ec4899;
+            transform: scale(1.02);
+        }
+        
+        .upload-area.audio-type {
+            border-color: #818cf8;
+        }
+        
+        .upload-area.audio-type:hover {
+            background-color: rgba(224, 231, 255, 0.3);
+            border-color: #6366f1;
+        }
+
+        .upload-area.has-file {
+            border-color: #10b981;
+            background-color: rgba(209, 250, 229, 0.3);
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            margin-bottom: 12px;
+        }
+        
+        .icon-circle.photo i { color: #f472b6; font-size: 24px; }
+        .icon-circle.audio i { color: #818cf8; font-size: 24px; }
+
+        .card-label {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-weight: 700;
+            color: #4a4a4a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .card-label i { margin-right: 8px; color: #9ca3af; }
+
+        .upload-instruction {
+            font-size: 16px;
+            color: #4a4a4a;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        
+        .upload-sub {
+            font-size: 14px;
+            color: #9ca3af;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* プレビュー表示 */
+        .preview-container {
+            display: none;
+            width: 100%;
+            position: relative;
+        }
+
+        .preview-container.show {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-image, .preview-video {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .preview-audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .file-name {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-top: 8px;
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .remove-file {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .tips-container {
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 15px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .tips-header {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #6b7280;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tips-header i { color: #fbbf24; margin-right: 8px; }
+
+        .tips-list {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tip-item {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            color: #4b5563;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .tip-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+        
+        .bg-green-100 { background-color: #d1fae5; color: #059669; }
+        .bg-blue-100 { background-color: #e0f2fe; color: #0284c7; }
+        .bg-yellow-100 { background-color: #fef3c7; color: #d97706; }
+
+        /* 送信ボタン */
+        .submit-section {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 50px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(244, 114, 182, 0.4);
+            transition: all 0.3s;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.5);
+        }
+
+        .submit-btn:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .footer {
+            margin-top: 20px;
+            padding-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .connector-tag {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #9ca3af;
+            background-color: rgba(255, 255, 255, 0.5);
+            padding: 4px 12px;
+            border-radius: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* ローディング */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-content {
+            background-color: white;
+            padding: 30px 50px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #f472b6;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 成功メッセージ */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Background Blobs -->
+        <div class="blob blob-peach"></div>
+        <div class="blob blob-mint"></div>
+        <div class="blob blob-lavender"></div>
+        <div class="decorative-circle"></div>
+
+        <div class="content-wrapper">
+            <!-- Header -->
+            <div class="header-section">
+                <div class="title-group">
+                    <div class="step-badge">
+                        <i class="fas fa-shoe-prints"></i> <span id="stepNumber">01 STEP 1</span>
+                    </div>
+                    <h1 class="main-title" id="stepTitle">『出発』日常から物語へ</h1>
+                    <div class="location-info">
+                        <i class="fas fa-map-marker-alt" style="margin-right: 4px; color: #f472b6;"></i>場所：<span id="location">各自の自宅</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Navi -->
+            <div class="ai-nav-box">
+                <div class="ai-icon"><i class="fas fa-robot"></i></div>
+                <div class="ai-content">
+                    <p class="ai-text" id="aiMessage">
+                        AIナビ：あなたの「今日の一歩」を収めて。5人の歩みが重なり、線になります。
+                    </p>
+                    <span class="ai-sub-text" id="aiSubMessage">5つの場所から、同時に物語が動き出します。</span>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="mission-grid">
+                <!-- Left: Photo Upload -->
+                <div class="col-left">
+                    <div class="card-base" style="height: 100%;">
+                        <div class="card-label">
+                            <i class="fas fa-camera"></i> PHOTO
+                        </div>
+                        <div class="upload-area" id="photoUploadArea" onclick="document.getElementById('photoInput').click()">
+                            <div class="upload-content">
+                                <div class="icon-circle photo">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <p class="upload-instruction" id="photoInstruction">「今日を共にする靴」を<br>履き一歩踏み出す足元のカット</p>
+                                <p class="upload-sub">タップして写真を選択</p>
+                            </div>
+                            <div class="preview-container" id="photoPreview">
+                                <button class="remove-file" onclick="removeFile('photo', event)">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <img class="preview-image" id="photoPreviewImg" src="" alt="Preview">
+                                <p class="file-name" id="photoFileName"></p>
+                            </div>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*,video/*" onchange="handleFileSelect('photo', event)">
+                    </div>
+                </div>
+
+                <!-- Right: Audio Uploads & Tips -->
+                <div class="col-right">
+                    <!-- Audio Row -->
+                    <div class="audio-row">
+                        <!-- Audio 1 -->
+                        <div class="card-base">
+                            <div class="card-label">
+                                <i class="fas fa-microphone"></i> AUDIO 1
+                            </div>
+                            <div class="upload-area audio-type" id="audio1UploadArea" onclick="document.getElementById('audio1Input').click()">
+                                <div class="upload-content">
+                                    <div class="icon-circle audio">
+                                        <i class="fas fa-volume-up"></i>
+                                    </div>
+                                    <p class="upload-instruction" id="audio1Instruction">「行ってきます！」<br>ボイスメッセージ</p>
+                                    <p class="upload-sub">3秒程度</p>
+                                </div>
+                                <div class="preview-container" id="audio1Preview">
+                                    <button class="remove-file" onclick="removeFile('audio1', event)">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <audio class="preview-audio" id="audio1PreviewPlayer" controls></audio>
+                                    <p class="file-name" id="audio1FileName"></p>
+                                </div>
+                            </div>
+                            <input type="file" id="audio1Input" accept="audio/*" onchange="handleFileSelect('audio1', event)">
+                        </div>
+
+                        <!-- Audio 2 -->
+                        <div class="card-base">
+                            <div class="card-label">
+                                <i class="fas fa-microphone"></i> AUDIO 2
+                            </div>
+                            <div class="upload-area audio-type" id="audio2UploadArea" onclick="document.getElementById('audio2Input').click()">
+                                <div class="upload-content">
+                                    <div class="icon-circle audio">
+                                        <i class="fas fa-comment-dots"></i>
+                                    </div>
+                                    <p class="upload-instruction" id="audio2Instruction">仲間へ向けた<br>「最初の一言」</p>
+                                    <p class="upload-sub">「久しぶり！」「楽しみ！」など</p>
+                                </div>
+                                <div class="preview-container" id="audio2Preview">
+                                    <button class="remove-file" onclick="removeFile('audio2', event)">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                    <audio class="preview-audio" id="audio2PreviewPlayer" controls></audio>
+                                    <p class="file-name" id="audio2FileName"></p>
+                                </div>
+                            </div>
+                            <input type="file" id="audio2Input" accept="audio/*" onchange="handleFileSelect('audio2', event)">
+                        </div>
+                    </div>
+
+                    <!-- Tips Section -->
+                    <div class="tips-container">
+                        <div class="tips-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>撮影・録音のコツ / TIPS</span>
+                        </div>
+                        <div class="tips-list" id="tipsList">
+                            <div class="tip-item">
+                                <div class="tip-icon bg-green-100"><i class="fas fa-sun"></i></div>
+                                <span>明るめの自然光で</span>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-icon bg-blue-100"><i class="fas fa-shoe-prints"></i></div>
+                                <span>足元＋地面の質感を</span>
+                            </div>
+                            <div class="tip-item">
+                                <div class="tip-icon bg-yellow-100"><i class="fas fa-hand-paper"></i></div>
+                                <span>手ブレを防止</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Section -->
+            <div class="submit-section">
+                <button class="submit-btn" id="submitBtn" onclick="submitUpload()">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>送信する</span>
+                </button>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="connector-tag" id="connectorTag">CONNECTOR</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p style="font-weight: 700; color: #4a4a4a;">アップロード中...</p>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+        <h2 style="font-family: 'Zen Maru Gothic', sans-serif; font-weight: 900; color: #4a4a4a; margin-bottom: 10px;">
+            アップロード完了！
+        </h2>
+        <p style="color: #6b7280; font-weight: 600;">AI副幹事が受け取りました 🎉</p>
+    </div>
+
+    <script>
+        // ===== 設定 =====
+        const LIFF_ID = 'YOUR_LIFF_ID_HERE'; // ★LIFFのIDを設定
+        const GAS_URL = 'YOUR_GAS_WEB_APP_URL_HERE'; // ★GASのURLを設定
+
+        // STEP情報の定義（スライド4〜7に対応）
+        const STEPS = {
+            '1': {
+                number: '01 STEP 1',
+                title: '『出発』日常から物語へ',
+                location: '各自の自宅',
+                aiMessage: 'あなたの「今日の一歩」を収めて。5人の歩みが重なり、線になります。',
+                aiSubMessage: '5つの場所から、同時に物語が動き出します。',
+                photoInstruction: '「今日を共にする靴」を<br>履き一歩踏み出す足元のカット',
+                audio1Instruction: '「行ってきます！」<br>ボイスメッセージ',
+                audio2Instruction: '仲間へ向けた<br>「最初の一言」',
+                tips: [
+                    { icon: 'sun', bg: 'green', text: '明るめの自然光で' },
+                    { icon: 'shoe-prints', bg: 'blue', text: '足元＋地面の質感を' },
+                    { icon: 'hand-paper', bg: 'yellow', text: '手ブレを防止' }
+                ]
+            },
+            '2': {
+                number: '02 STEP 2',
+                title: '『移動』街へのアプローチ',
+                location: '道中',
+                aiMessage: 'バラバラの場所にいても、私たちは同じ空の下にいます。',
+                aiSubMessage: '流れていく車窓の景色を捉えて。',
+                photoInstruction: '「移動中の車窓・街並み」',
+                audio1Instruction: '移動中の<br>「今の気持ち」',
+                audio2Instruction: '「もうすぐ会える！」<br>ワクワク感',
+                tips: [
+                    { icon: 'train', bg: 'blue', text: '車窓から見える景色' },
+                    { icon: 'cloud', bg: 'green', text: '同じ空を見上げて' },
+                    { icon: 'heart', bg: 'yellow', text: '高まる期待を込めて' }
+                ]
+            },
+            '3': {
+                number: '03 STEP 3',
+                title: '『探索＋証拠』築地・銀座ミッション',
+                location: '現地エリア',
+                aiMessage: '街に隠された5つのピースを探してください。',
+                aiSubMessage: 'みつけたら、私にそっと教えて。',
+                photoInstruction: '「街中の幸せのピース」<br>発見した証拠写真',
+                audio1Instruction: '発見した瞬間の<br>「声」',
+                audio2Instruction: '見つけたピースの<br>「説明」',
+                tips: [
+                    { icon: 'search', bg: 'green', text: '細部まで観察' },
+                    { icon: 'camera', bg: 'blue', text: '証拠を明確に' },
+                    { icon: 'map-marker', bg: 'yellow', text: '場所も記録' }
+                ]
+            },
+            '4': {
+                number: '04 STEP 4',
+                title: '『調達・接近』パーティーの準備',
+                location: '会場周辺',
+                aiMessage: 'ゴールはもうすぐそこ。STEP 1〜3をクリアすると会場の地図をGET！会場の気配をスキャンして報告してください。',
+                aiSubMessage: '物語は最高潮へ。最後のピースを揃えましょう。',
+                photoInstruction: '会場近くの<br>「曲がり角や看板」',
+                audio1Instruction: '「ピックアップ任務」<br>完了報告',
+                audio2Instruction: '会場へ向けた<br>「最後の一言」',
+                tips: [
+                    { icon: 'ban', bg: 'green', text: '反射・逆光を避ける' },
+                    { icon: 'arrows-alt', bg: 'blue', text: '斜め45°ぐらいから' },
+                    { icon: 'user-friends', bg: 'yellow', text: '個人情報に配慮' }
+                ]
+            }
+        };
+
+        let liffProfile = null;
+        let photoFile = null;
+        let audio1File = null;
+        let audio2File = null;
+        let currentStep = '1';
+
+        // LIFF初期化
+        window.onload = async function() {
+            try {
+                await liff.init({ liffId: LIFF_ID });
+                
+                if (!liff.isLoggedIn()) {
+                    liff.login();
+                    return;
+                }
+                
+                liffProfile = await liff.getProfile();
+                document.getElementById('connectorTag').textContent = `CONNECTOR - ${liffProfile.displayName}`;
+                
+                // URLパラメータからSTEP情報を取得
+                const urlParams = new URLSearchParams(window.location.search);
+                currentStep = urlParams.get('step') || '1';
+                updateStepInfo(currentStep);
+                
+            } catch (error) {
+                console.error('LIFF初期化エラー:', error);
+                alert('LINE LIFFの初期化に失敗しました');
+            }
+        };
+
+        // STEP情報を更新
+        function updateStepInfo(step) {
+            const info = STEPS[step];
+            if (!info) return;
+            
+            document.getElementById('stepNumber').textContent = info.number;
+            document.getElementById('stepTitle').textContent = info.title;
+            document.getElementById('location').textContent = info.location;
+            document.getElementById('aiMessage').textContent = info.aiMessage;
+            document.getElementById('aiSubMessage').textContent = info.aiSubMessage;
+            document.getElementById('photoInstruction').innerHTML = info.photoInstruction;
+            document.getElementById('audio1Instruction').innerHTML = info.audio1Instruction;
+            document.getElementById('audio2Instruction').innerHTML = info.audio2Instruction;
+            
+            // Tips更新
+            const tipsList = document.getElementById('tipsList');
+            tipsList.innerHTML = '';
+            info.tips.forEach(tip => {
+                const tipItem = document.createElement('div');
+                tipItem.className = 'tip-item';
+                tipItem.innerHTML = `
+                    <div class="tip-icon bg-${tip.bg}-100"><i class="fas fa-${tip.icon}"></i></div>
+                    <span>${tip.text}</span>
+                `;
+                tipsList.appendChild(tipItem);
+            });
+        }
+
+        // ファイル選択処理
+        function handleFileSelect(type, event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            if (type === 'photo') {
+                photoFile = file;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.querySelector('#photoUploadArea .upload-content').style.display = 'none';
+                    const preview = document.getElementById('photoPreview');
+                    preview.classList.add('show');
+                    
+                    if (file.type.startsWith('image/')) {
+                        document.getElementById('photoPreviewImg').src = e.target.result;
+                        document.getElementById('photoPreviewImg').style.display = 'block';
+                    } else if (file.type.startsWith('video/')) {
+                        const video = document.createElement('video');
+                        video.src = e.target.result;
+                        video.className = 'preview-video';
+                        video.controls = true;
+                        preview.insertBefore(video, preview.firstChild.nextSibling);
+                        document.getElementById('photoPreviewImg').style.display = 'none';
+                    }
+                    
+                    document.getElementById('photoFileName').textContent = file.name;
+                    document.getElementById('photoUploadArea').classList.add('has-file');
+                };
+                reader.readAsDataURL(file);
+            } else if (type === 'audio1') {
+                audio1File = file;
+                showAudioPreview('audio1', file);
+            } else if (type === 'audio2') {
+                audio2File = file;
+                showAudioPreview('audio2', file);
+            }
+        }
+
+        function showAudioPreview(audioType, file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.querySelector(`#${audioType}UploadArea .upload-content`).style.display = 'none';
+                const preview = document.getElementById(`${audioType}Preview`);
+                preview.classList.add('show');
+                document.getElementById(`${audioType}PreviewPlayer`).src = e.target.result;
+                document.getElementById(`${audioType}FileName`).textContent = file.name;
+                document.getElementById(`${audioType}UploadArea`).classList.add('has-file');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ファイル削除
+        function removeFile(type, event) {
+            event.stopPropagation();
+            
+            if (type === 'photo') {
+                photoFile = null;
+                document.getElementById('photoInput').value = '';
+                document.querySelector('#photoUploadArea .upload-content').style.display = 'flex';
+                document.getElementById('photoPreview').classList.remove('show');
+                document.getElementById('photoUploadArea').classList.remove('has-file');
+                // ビデオ要素があれば削除
+                const video = document.querySelector('#photoPreview video');
+                if (video) video.remove();
+            } else if (type === 'audio1') {
+                audio1File = null;
+                document.getElementById('audio1Input').value = '';
+                document.querySelector('#audio1UploadArea .upload-content').style.display = 'flex';
+                document.getElementById('audio1Preview').classList.remove('show');
+                document.getElementById('audio1UploadArea').classList.remove('has-file');
+            } else if (type === 'audio2') {
+                audio2File = null;
+                document.getElementById('audio2Input').value = '';
+                document.querySelector('#audio2UploadArea .upload-content').style.display = 'flex';
+                document.getElementById('audio2Preview').classList.remove('show');
+                document.getElementById('audio2UploadArea').classList.remove('has-file');
+            }
+        }
+
+        // アップロード処理
+        async function submitUpload() {
+            if (!photoFile && !audio1File && !audio2File) {
+                alert('写真/動画、または音声のいずれかをアップロードしてください');
+                return;
+            }
+            
+            document.getElementById('loadingOverlay').classList.add('show');
+            document.getElementById('submitBtn').disabled = true;
+            
+            try {
+                const uploadPromises = [];
+                
+                if (photoFile) {
+                    uploadPromises.push(uploadFile(photoFile, 'photo'));
+                }
+                if (audio1File) {
+                    uploadPromises.push(uploadFile(audio1File, 'audio1'));
+                }
+                if (audio2File) {
+                    uploadPromises.push(uploadFile(audio2File, 'audio2'));
+                }
+                
+                await Promise.all(uploadPromises);
+                
+                document.getElementById('loadingOverlay').classList.remove('show');
+                document.getElementById('successMessage').classList.add('show');
+                
+                setTimeout(() => {
+                    resetForm();
+                    document.getElementById('successMessage').classList.remove('show');
+                    document.getElementById('submitBtn').disabled = false;
+                }, 3000);
+                
+            } catch (error) {
+                console.error('アップロードエラー:', error);
+                document.getElementById('loadingOverlay').classList.remove('show');
+                document.getElementById('submitBtn').disabled = false;
+                alert('アップロードに失敗しました。もう一度お試しください。');
+            }
+        }
+
+        // ファイルアップロード（Base64変換してGASに送信）
+        async function uploadFile(file, type) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    const base64Data = e.target.result.split(',')[1];
+                    
+                    const data = {
+                        action: 'uploadFile',
+                        userId: liffProfile.userId,
+                        userName: liffProfile.displayName,
+                        step: currentStep,
+                        fileType: type,
+                        fileName: file.name,
+                        mimeType: file.type,
+                        fileData: base64Data,
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    try {
+                        const response = await fetch(GAS_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        
+                        resolve();
+                    } catch (error) {
+                        reject(error);
+                    }
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // フォームリセット
+        function resetForm() {
+            removeFile('photo', { stopPropagation: () => {} });
+            removeFile('audio1', { stopPropagation: () => {} });
+            removeFile('audio2', { stopPropagation: () => {} });
+        }
+    </script>
+</body>
+</html>
